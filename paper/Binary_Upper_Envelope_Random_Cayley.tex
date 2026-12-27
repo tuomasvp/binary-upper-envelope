@@ -1,0 +1,882 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt,headsep=8mm]{geometry}
+\usepackage{booktabs,microtype,xcolor,fancyhdr,titlesec,enumitem}
+\definecolor{ink}{HTML}{163344}
+\definecolor{sea}{HTML}{006453}
+\definecolor{soft}{HTML}{E7F5F0}
+\definecolor{muted}{HTML}{4B6472}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={The binary upper envelope for random Cayley walks},pdfauthor={Tuomas Peronvuo}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}TUOMAS PERONVUO\quad / \quad PROBABILITY}
+\fancyhead[R]{\small\sffamily\color{muted}RANDOM CAYLEY WALKS}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Tuomas Peronvuo (Independent Researcher)\quad\textbullet\quad 26 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\sffamily\color{ink}}{\color{sea}\thesection}{.75em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{sea}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .6ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.9ex plus .6ex}{.6ex}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.58em plus .09em minus .15em}
+\setlist{nosep,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.7em}\raggedbottom
+\newtheoremstyle{main}{.6em}{.5em}{\normalfont}{}{\sffamily\bfseries\color{sea}}{.}{.45em}{}
+\theoremstyle{main}\newtheorem{thm}{Theorem}\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}\newtheorem{cor}{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\fg}{\mathcal F}
+\newcommand{\cp}{\mathsf c}
+\newcommand{\act}[1]{\textbf{\color{ink}#1}}
+\newcommand{\note}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\vct}{v^{\mathrm c}}
+\newcommand{\vdt}{v^{\mathrm d}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\nf}{\mathfrak n}
+\newcommand{\minisec}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\begin{document}
+{\color{sea}\small\sffamily\bfseries PROBABILITY AND FINITE GROUPS\hfill 26 DECEMBER 2026}\par
+\vspace{2mm}
+{\sffamily\bfseries\color{ink}\fontsize{25}{28}\selectfont The binary upper envelope\\for random Cayley walks\par}
+{\sffamily\large\color{muted}A parity coupling and Wilson's mixing conjecture\par}
+\vspace{1.8mm}
+{\sffamily\normalsize\color{ink}\textbf{Tuomas Peronvuo}\quad{\color{muted}Independent Researcher}\par}
+\vspace{1.5mm}
+
+\act{Abstract.} Choose $k$ independent uniform elements of an arbitrary finite group of order $n$. At each step select one entry uniformly and multiply by it, with or without random inversion. We prove the upper bound in Wilson's Conjecture 7 for discrete time. The continuous-time comparison follows from the same argument. The key step couples a Poisson clock conditioned to have even count to one conditioned to have odd count. The two paths differ by exactly one point, placed after their common part. In a pair of words, cancellation then exposes one occurrence of a generator that never appears again in either word.
+
+\begin{center}
+\setlength{\fboxsep}{10pt}
+\colorbox{soft}{\parbox{.922\linewidth}{\color{ink}
+\textbf{The upper bound.} Write $h(q)=-q\log q-(1-q)\log(1-q)$. If $k-\log_2 n\to\infty$, choose $q_*\in(0,1/2)$ by $kh(q_*)=\log n$ and set
+\[
+  T(n,k)=\frac k2\log\frac1{1-2q_*}.
+\]
+For every fixed $\varepsilon>0$, the total variation distance after
+$\lceil(1+\varepsilon)T(n,k)\rceil$ steps tends to zero in probability as $n\to\infty$. The assertion also holds for a uniform set of $k\le n$ distinct elements.}}
+\end{center}
+
+\act{Stronger comparison.} For $n\le 2^d$ and $k-d\to\infty$, we compare the \emph{entire} total variation curve with that of the elementary abelian group of order $2^d$. The positive excess over the binary curve tends to zero in probability, uniformly over times. This includes the Gaussian transition, the regime of boundedly many repeated labels, and arbitrarily slowly diverging $k-d$. The proof at small excess separates the binary characters from all other representations. For continuous-time relative entropy the threshold obeys a Poisson large-deviation equation and can exceed the TV time by a diverging factor.
+
+\act{A second extremal group.} After projecting out the maximal elementary abelian two-quotient, a different group gives the sharp exponential rate for the remaining mean squared distance. It is the elementary abelian three-group. If $n\le2^k$, at every time past $\alpha k$ with $\alpha>(\log4)/3$ the TV distance is exponentially close in mean to that on the binary quotient. This identifies which groups can approach the mixing bound and also yields a sharp expansion criterion and exact minimizing cuts near the generation threshold.
+
+\act{Reading guide.} Sections 1--3 give a self-contained argument for the conjectured bound using standard matrix inequalities. The rest of the paper proves stronger statements. In particular no profile or local limit assertion is needed for the original bound.
+
+{\small\color{muted}All theorems are proved unconditionally and do not rely on computation. See Section~\ref{sec:model} for a note on H.~Zhu's prior announcement of Wilson's conjecture~\cite{zhu}. No claim of independent human peer review or priority is made.}
+\newpage
+\section{The model and the comparison}\label{sec:model}
+All logarithms are natural unless a base is displayed. Let $G$ have order $n$. Sample $Z_1,\ldots,Z_k$ independently and uniformly in $G$. At each step choose an index uniformly and independently. For index $i$ multiply on the right by $Z_i$ with probability $a_i$, and by $Z_i^{-1}$ otherwise, using independent signs. The numbers $a_i\in[0,1]$ are deterministic. For sampling without replacement we take a common sign bias $a_i=a$ throughout. This includes directed and symmetric walks. The list is sampled once. Distances are computed for that fixed list, starting at the identity, and are the same from every start.
+
+Let $P$ denote the resulting transition matrix, $\pi$ the uniform measure and $J$ the matrix with all rows $\pi$. Define
+\[
+ \vdt_G(m)=\|\delta_e P^m-\pi\|_{\TV},\qquad
+ \vct_G(t)=\|\delta_e\exp(t(P-I))-\pi\|_{\TV}.
+\]
+TV for probability measures is half the $\ell^1$ distance. Continuous time has total rate one. We allow disconnected or periodic realizations. We write $\chi^2(\mu,\pi)=n\sum_g(\mu(g)-1/n)^2$ and $D(\mu\Vert\pi)=\sum_g\mu(g)\log(n\mu(g))$.
+
+\begin{thm}[Wilson bound]\label{main}
+Let $n\to\infty$ and $k-\log_2 n\to\infty$. For every fixed $\varepsilon>0$,
+\[
+ \vdt_G\big(\lceil(1+\varepsilon)T(n,k)\rceil\big)\ \longrightarrow\ 0
+ \qquad\text{in probability}.
+ \tag{1}
+\]
+If also $\log k=o(\log n)$, then $\vct_G((1+\varepsilon)T(n,k))\to0$ in probability. Both conclusions hold also under uniform sampling without replacement for $k\le n$.
+\end{thm}
+
+This is the discrete bound of Wilson \cite[Conjecture 7]{wilson} with the additive excess tending to infinity. Monotonicity extends (1) to all subsequent steps. Wilson proved the binary benchmark. Hermon and Olesker-Taylor \cite[Theorem C]{hot} proved the comparison for nilpotent groups. The argument here imposes no restriction on the finite group. The question concerns the slowest possible mixing; whether a particular family exhibits cutoff at its own mixing time is a separate question (see Zhu \cite{zhu} for general random Cayley cutoff). \act{Prior announcement.} In the 2 November 2026 revision of \cite{zhu} (p.~4 and ref.~[36]), H.~Zhu announced a proof of Wilson's conjecture for all finite groups (undirected and directed) in a forthcoming manuscript \emph{The slowest random Cayley walks} (in preparation), which was not publicly available at the time of writing. The present paper gives a self-contained, independent proof via opposite-parity Poisson coupling together with the uniform curve comparison, ternary extremality, exact minimizing cuts, and continuous-time relative-entropy profiles.
+
+\begin{thm}[Uniform comparison of the curves]\label{curves}
+Suppose $n\le N=2^d$, $n\to\infty$, $k-d\to\infty$ and $E=\F_2^d$. For any coupling of the two random lists,
+\[
+ \sup_{m\ge0}\big(\vdt_G(m)-\vdt_E(m)\big)_+
+ +\sup_{t\ge0}\big(\vct_G(t)-\vct_E(t)\big)_+
+ \ \xrightarrow{L^1}\ 0 .
+ \tag{2}
+\]
+Here $m$ ranges over integers. The result also holds if both lists are sampled without replacement, with $k\le n$.
+\end{thm}
+
+No continuous-time upper bound at a fixed multiple of $T$ holds in general when $T$ stays bounded, because the probability of no jumps is then bounded below. Formula (2) includes that situation.
+
+\newpage
+\section{Couple the last jump}
+\begin{lem}[Opposite parities]\label{paths}
+On $[0,\lambda]$ with $\lambda>0$, the laws of a rate-one Poisson process conditional on even and odd total count admit a coupling such that deleting the final point of the longer list gives the shorter list.
+\end{lem}
+\begin{proof}
+Put $s=\sinh\lambda$ and $c=\cosh\lambda$. On the disjoint union of ordered simplices $0<t_1<\cdots<t_j<\lambda$, $j\ge1$, give the longer list density
+\[
+ f_j(t_j)=\frac1{sc}
+ \begin{cases}
+  \sinh t_j,&j\ \text{even},\\
+  \cosh t_j,&j\ \text{odd}.
+ \end{cases}
+ \tag{3}
+\]
+Pair each list with the result of deleting its final point. The density of seeing a given $j$-point list in its parity slot is the sum of its weights as longer and shorter member. For $t=t_j$ this is
+\[
+ f_j(t)+\int_t^\lambda f_{j+1}(u)\dd u
+ =\begin{cases}
+   1/c,&j\ \text{even},\\
+   1/s,&j\ \text{odd}.
+ \end{cases}
+\]
+At $j=0$ take $t=0$ and $f_0(0)=0$. These are exactly the conditional Poisson densities, with respect to Lebesgue measure on each ordered simplex and counting measure for the empty list. Each pair has one even member, so the even marginal also proves normalization.
+\end{proof}
+
+Independently for each label, generate such a pair with $\lambda=t/k$. On a common time axis give each point an independent sign of the appropriate law, sharing signs on shared points. Denote the collection of signed pairs by $\mathcal A$. Independently choose bits $B_i$ with
+\[
+ q=q(t/k)=\frac{1-e^{-2t/k}}2,\qquad
+ w_b=\Prob(B=b)=q^{|b|}(1-q)^{k-|b|}.
+\]
+Use the parity-$B_i$ list of each label, in chronological order. This gives the original walk by Poisson superposition. For fixed $\mathcal A$, write $F_Z(b)$ for the endpoint and $L_b$ for the total length. Times of distinct points are almost surely distinct.
+
+\begin{lem}[Pair collisions]\label{collision}
+For every such fixed $\mathcal A$ and distinct $b,b'$, under independent uniform generators,
+\[
+ \Prob_Z(F_Z(b)=F_Z(b'))=1/n.
+ \tag{4}
+\]
+\end{lem}
+\begin{proof}
+Consider the earliest point used by just one of the two words, say of label $i$. All earlier factors are identical, so cancel their common product on the left. This point is the last possible occurrence of $i$ in either word. The remaining equation is $Z_i^{\pm1}U=V$ up to exchanging sides, with $U,V$ independent of $Z_i$. There is exactly one solution for $Z_i$ after the other generators are fixed.
+\end{proof}
+The argument only needs pair collisions. The individual images need not be uniform or independent.
+
+\newpage
+\subsection{Orthogonality and removal of large atoms}
+For a complex row vector set $\|v\|_{2,\pi}^2=n\sum_g|v(g)|^2$ and $\|v\|_{\TV}=\frac12\sum_g|v(g)|$. For any complex coefficients independent of $Z$ after fixing the pairs, (4) gives
+\[
+ \E_Z\left\|\sum_b c_b(\delta_{F_Z(b)}-\pi)\right\|_{2,\pi}^2
+       =(n-1)\sum_b|c_b|^2 .
+ \tag{5}
+\]
+Indeed the cross inner product is $n\ind_{\{F_Z(b)=F_Z(b')\}}-1$. In particular, if $I_t(b)=-\log w_b$, $N\ge n$ and $u>0$, call $b$ heavy when $I_t(b)<\log N+u$. The other bits have $\sum_{\rm light}w_b^2\le e^{-u}/N$. Using (5) on them and averaging the pairs proves
+\[
+ \E_Z\big(\vct_G(t)-\Prob(I_t(B)<\log N+u)\big)_+
+ \le \tfrac12 e^{-u/2}.
+ \tag{6}
+\]
+Indeed the heavy terms have TV norm at most their deterministic mass. For the light terms, a centered row $v$ satisfies $\|v\|_{\TV}\le\|v\|_{2,\pi}/2$ by Cauchy--Schwarz. Jensen's inequality then bounds the expected light norm by $\frac12\sqrt{(n-1)\sum_{\rm light}w_b^2}$. Without any deletion, Jensen's inequality gives the sharp finite bound
+\[
+ \E_Z\chi^2(\delta_e e^{t(P-I)},\pi)
+ \le (n-1)\left(\frac{1+e^{-4t/k}}2\right)^k.
+ \tag{7}
+\]
+Equality holds for elementary abelian two-groups, since $F_Z(b)$ then depends only on the bits and the list $Z$.
+
+\act{Condition on the length.} Set $t=m$ a positive integer and $p_m=\Prob(\Pois(m)=m)$. Given length $m$ the sequence of labels is iid uniform. Let $R_m$ denote the Hamming weight of its vector of count parities, and let $I_m(l)$ denote $I_m(b)$ for $|b|=l$. Then
+\[
+ \E_Z\big(\vdt_G(m)-\Prob(I_m(R_m)<\log N+u)\big)_+
+ \le \frac{e^{-u/2}}{2p_m}.
+ \tag{8}
+\]
+To see this use $c_b=w_b\ind_{\{L_b=m\}}$ on the light part in (5), average over $\mathcal A$ and divide by $p_m$. The heavy mass after averaging and division is the displayed conditional probability. The denominator satisfies $p_m\sim(2\pi m)^{-1/2}$. A subscript on the Poisson mass uses the convention $p_j(s)=\Prob(\Pois(s)=j)$ when a mean $s$ is displayed.
+
+\act{Lower bound at the binary comparator.} For $E=\F_2^d$ of order $N$, the output is a deterministic function of the bit vector for every list. The set where $I_t(b)<\log N-u$ has at most $Ne^{-u}$ elements, giving
+\[
+ v_E \ge \Prob(I_t(R)<\log N-u)-e^{-u}.
+ \tag{9}
+\]
+In continuous time $R\sim\Bin(k,q)$, while in discrete time $t=m$ and $R=R_m$. The bound uses cardinality, so the same function $I_m$ works despite conditioning on length.
+
+\newpage
+\section{Proof of the Wilson bound}
+Only one range needs a different estimate from (8). When $k$ exceeds $\log_2 n$ by very little, the factor $1/p_m$ may be too costly. An ordinary second moment suffices there.
+
+\begin{lem}[Discrete second moment]\label{discsecond}
+For all $m\ge1$ and independent uniform generators,
+\[
+ \E_Z\chi^2(\delta_e P^m,\pi)
+ \le 2(n-1)\left(\frac{1+e^{-4m/k}}2\right)^k .
+ \tag{10}
+\]
+\end{lem}
+\begin{proof}
+On the orthogonal complement of constants in $\mathbb C^G$, write $A=P|_{\ind^\perp}=k^{-1}\sum_i A_i$, where $A_i=a_iU_i+(1-a_i)U_i^*$ and $U_i$ is right translation by $Z_i$ on this subspace. The $A_i$ are independent centered contractions. Translation invariance gives $\chi^2=\|A^m\|_{\HS}^2$, where $\HS$ denotes the ordinary unnormalized Hilbert--Schmidt norm. By Schatten H\"older this is at most $\tr (A^*A)^m$. Use the Hermitian dilation
+\[
+ Y_i=\begin{pmatrix}0&A_i\\A_i^*&0\end{pmatrix},
+ \qquad Y=k^{-1}\sum Y_i.
+\]
+Then $\tr(A^*A)^m=\frac12\tr Y^{2m}$. For any centered Hermitian contraction $Y_i$, the scalar chord bound on $[-1,1]$ gives $\E e^{sY_i}\preceq(\cosh s)I$. Conditional on the earlier summands, Golden--Thompson \cite{tropp} gives $\E_{Y_i}\tr e^{H+sY_i}\le\tr(e^H\E_{Y_i}e^{sY_i})$ for fixed Hermitian $H$. Iteration yields
+$\E\tr e^{\pm 2mY}\le2(n-1)\cosh(2m/k)^k$. Now apply
+$|x|^{2m}\le e^{-2m}(e^{2mx}+e^{-2mx})$ to each eigenvalue.
+\end{proof}
+
+\subsection{Three regimes}
+Write $T=T(n,k)$ and $m=\lceil(1+\varepsilon)T\rceil$. First use independent sampling. By subsequences it suffices to treat the three possible types of limit for $\log n/k$.
+
+\act{Limit $\log 2$.} Put $r=k\log 2-\log n\to\infty$ and $z=e^{-2T/k}$. Then $r=o(k)$ and
+\[
+ r=k\{\log 2-h((1-z)/2)\}\ge kz^2/2,
+\]
+by differentiation or the power series. Thus $ke^{-4m/k}\le 2r(2r/k)^\varepsilon=o(r)$. The right side in (10) is bounded by $2\exp[-r+o(r)]$. The same proof with (7) applies at continuous time $(1+\varepsilon)T$. Cauchy--Schwarz and Markov's inequality give the claim.
+
+\act{Limit in $(0,\log 2)$.} Here $T/k$ tends to a strictly positive finite constant. The function $h(q(\lambda))$ is strictly increasing, so $kh(q(m/k))\ge\log n+c k$ for a fixed $c>0$ eventually. We have
+\[
+ I_m(l)=kh(q)+ (l-kq)\log((1-q)/q),\qquad q=q(m/k).
+ \tag{11}
+\]
+The mean of $R_m$ is $k(1-(1-2/k)^m)/2=kq+O(1)$. Changing one label changes $R_m$ by at most two, giving variance $O(m)$ by bounded differences. Thus (8) with $u=ck/2$ proves (1). For continuous time use the binomial count and (6).
+
+\act{Limit zero.} Now $T/k\to0$, and the small-$q$ entropy expansion gives
+\[
+ \log n=(1+o(1))T\log(k/T).
+ \tag{12}
+\]
+If $T\to\infty$ then $m\sim(1+\varepsilon)T$, $m=o(k)$ and $R_m/m\to1$ in probability. Indeed the loss $m-R_m$ is at most twice the number of equal-label pairs, with expectation $O(m^2/k)$. Hence $I_m(R_m)\ge R_m\log(1/q)\ge(1+\varepsilon/2)\log n$ with probability tending to one. Use $u=(\varepsilon/4)\log n$ in (8), since $m=O(\log n)$. The binomial argument works in continuous time as well. If $T$ stays bounded, then $T\log k\sim\log n$ since $T|\log T|=O(1)$. With high probability the $m$ labels are distinct and $I_m(m)\ge m\log(k/m)$. The same choice of $u$ works in (8). This last case cannot occur under $\log k=o(\log n)$.
+
+\act{Distinct generators.} When $T\to\infty$, one has $\log k=o(\log n)$ by (12) in the sparse-time regime and directly otherwise. Independent generators are distinct with probability $1-o(1)$. Conditioning on distinctness transfers the estimates. When $T$ is bounded, discard the $o(1)$ probability of a repeated index among the $m$ steps. Generate a uniform $m$-subset of labels and order it by independent random priorities, with one independent sign per label. Fix priorities and signs. Two different subsets have a label used exactly once in their combined words. After exposing the other at most $2m-1$ generators in those words, the equation for that label has at most one solution among at least $n-2m+1$ possible values. Thus the mean squared distance of the restricted, normalized law is at most
+\[
+ \frac{n}{\binom{k}{m}}+\frac{2m-1}{n-2m+1}=o(1)
+\]
+by $m\log k\ge(1+\varepsilon/2)\log n$ eventually. Jensen removes priorities and signs. This completes Theorem \ref{main}. \hfill$\square$
+
+\note{\textbf{Where the group law entered.} The upper bound (8) uses cancellation of a common prefix. It never exchanges two factors. The estimate (10) controls the complementary regime by averaging matrices before bounding the trace. Neither step requires the group to have a large abelian quotient.}
+
+\subsection{An explicit finite certificate}
+Take $k=10^{10}$, $d=k/2$, and $N=2^d$. For every binary list the distance at $m_-=1\,242\,000\,000$ steps exceeds $1-10^{-45}$. For every group of size at most $N$ the expected distance under independent sampling at $m_+=1\,243\,300\,000$ steps is below $10^{-41}$. Thus the upper time divided by the lower time is less than $1.00105$. The example is chosen to test the intermediate regime where an unrestricted second moment is too large.
+
+Here is a certificate needing only rational arithmetic. Put $\mu=k(1-(1-2/k)^m)/2$. For the two indicated choices of integer $l$, the margins below are rounded down.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Time & $l$ & $\lfloor\mu\rfloor$ & $(l-\mu)^2/(2m)$ & $|kh(l/k)-\log N|$\\
+\midrule
+$m_-$ & $1\,100\,278\,000$ & $1\,099\,760\,691$ & $\ge107$ & $\ge1347$\\
+$m_+$ & $1\,100\,279\,000$ & $1\,100\,774\,621$ & $\ge98$ & $\ge743$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $m_-$ the entropy is below $\log N$, while at $m_+$ it is above. The one-sided bounded-differences bound for $R_m$ is $\exp(-(l-\mu)^2/(2m))$ in the indicated tail. At the earlier time use the binary image of the vectors with at most $l$ ones, of size at most $\exp(kh(l/k))$. At the later time keep only vectors with at least $l$ ones. Their individual Poissonized probabilities are at most $\exp(-kh(l/k))$, by monotonicity in the count and maximization over $q$. As in (8) the mean distance is at most $e^{-98}+4\sqrt{m_+}e^{-743/2}$. Here $p_m\ge1/(8\sqrt m)$ by Chebyshev on the interval of radius $2\sqrt m$ and maximality of the mass at $m$.
+
+For verification, bound $(1-2/k)^m$ between $e^{-2m/(k-2)}$ and $e^{-2m/k}$ using the alternating exponential series through degrees 25 and 24. For $0<v\le1$ put $u=(1-v)/(1+v)$. Truncate $-\log v=2\sum_{j\ge0}u^{2j+1}/(2j+1)$ after 170 terms, bounding the remainder by $2u^{341}/(341(1-u^2))$. The archive checks all these inequalities with fractions, using $e>27/10$ for the final powers.
+
+\newpage
+\section{Gaussian transition and uniform comparison}
+We now prove Theorem \ref{curves}. Take $N=2^d$, $n\le N$ and a deterministic observation time. For $\lambda=t/k$ and $q=q(\lambda)$ write
+\[
+ A=\log((1-q)/q),\quad H=kh(q),
+ \quad V_{\rm c}=kq(1-q),\quad
+ V_{\rm d}=k\left(\frac{1-e^{-4\lambda}}4-\lambda e^{-4\lambda}\right).
+ \tag{13}
+\]
+For discrete time take $t=m$. Set $\sigma=A\sqrt V$ using the appropriate $V$ and let $\Phi$ denote the standard normal distribution function. Say that a number $b\in[0,1]$ is a \emph{comparison value} along a sequence when
+\[
+  \E(v_G-b)_+\to0,\qquad \E|v_E-b|\to0 .
+ \tag{14}
+\]
+The value $b$ itself may depend on the sequence index.
+
+\begin{prop}\label{gauss}
+For independent generators, if $V\to\infty$ and $\sigma\to\infty$, a comparison value is
+\[
+ b=\Phi\left(\frac{\log N-H}{\sigma}\right).
+ \tag{15}
+\]
+The same conclusion holds when both lists are sampled without replacement.
+\end{prop}
+We give the count calculation first. Section 5 handles the only range where the loss in (8) might interfere. For distinct lists with $k$ not small relative to $n$, we will use a separate reduction on page \pageref{smalln}.
+
+\subsection{The count central limit theorem}
+In continuous time $(R-kq)/\sqrt{V_{\rm c}}$ converges in law to a standard normal when $V_{\rm c}\to\infty$, by the binomial central limit theorem. In discrete time we claim the same with $V_{\rm d}$ whenever $V_{\rm d}\to\infty$.
+
+To prove this put $\rho=1-2/k$, $\mu_j=k(1-\rho^j)/2$, and write $\mathcal F_j$ for the history of the first $j$ labels. Then $R_j-\mu_j=\rho(R_{j-1}-\mu_{j-1})+\xi_j$, where $\xi_j$ is a martingale difference with $|\xi_j|\le2$ and
+\[
+ \E(\xi_j^2\mid\mathcal F_{j-1})
+   =4(R_{j-1}/k)(1-R_{j-1}/k).
+\]
+Replacing $R_{j-1}$ by its mean in the predictable variance of the weighted sum leads to
+\[
+ S_m=\sum_{j=1}^m\rho^{2(m-j)}(1-\rho^{2(j-1)})
+ =\frac{1-\rho^{2m}}{1-\rho^2}-m\rho^{2m-2}=V_{\rm d}+O(1).
+ \tag{16}
+\]
+The error is uniform in $m$ since $\log\rho=-2/k+O(k^{-2})$ and $(1+\lambda^2)e^{-4\lambda}$ is bounded. Likewise $\mu_m=kq+O(1)$.
+
+Concavity of $4x(1-x)$ gives $\Var R_j\le S_j\le S_m$ for $j\le m$, the latter inequality following by reversing the sum in (16). The sum of the mean absolute errors of the individual variance replacements is at most
+$4\sqrt{S_m}/(k(1-\rho^2))=O(\sqrt{S_m})$.
+After division by $S_m$ this vanishes. For completeness, expand the conditional characteristic function of $\rho^{m-j}\xi_j/\sqrt{S_m}$ at fixed frequency through degree two. The sum of the absolute expected remainders is $O(S_m^{-1/2})$ by boundedness and the variance sum. Replace the quadratic terms by their deterministic counterparts as above and telescope from the last increment backwards. The resulting product tends to $e^{-u^2/2}$ at frequency $u$, since the normalized variances sum to one and their maximum vanishes. This proves the claim.
+
+\subsection{From counts to distance}
+The standardized count distribution functions converge uniformly because their limit is continuous. By (11), the upper and lower heavy probabilities at thresholds $\log N\pm u$ both equal (15) up to $o(1)$ if $u=o(\sigma)$. Taking $u\to\infty$ proves (14) from (6) and (9) in continuous time. Equation (8) gives the same conclusion in discrete time whenever $\sigma/\log(m+1)\to\infty$, by choosing $\log(m+1)\ll u\ll\sigma$.
+
+This covers every bounded $\lambda$ under the hypotheses of Proposition \ref{gauss}. Indeed when $\lambda\to0$, $V_{\rm d}\sim2m^2/k$ and $A\sim\log(k/m)$. For $m\le k^{3/4}$ the logarithm is at least $(\log k)/4$, and otherwise $\sqrt{V_{\rm d}}\ge c k^{1/4}$ for some $c>0$. If $\lambda$ stays bounded away from both zero and infinity, $\sigma$ is of order $\sqrt{k}$.
+
+\subsection{A consequence at the conventional centre}
+Suppose $\log k=o(\log N)$ and $k-d\to\infty$. Put $T=T(N,k)$ and evaluate $q,V$ in (13) at $T$. Then in continuous time the upper Gaussian curve $\Phi(-x)$ is attained by $E$ at
+\[
+ t=T+x\,\frac{\sqrt{V_{\rm c}}}{1-2q}.
+ \tag{17}
+\]
+In discrete time replace $V_{\rm c}$ by $V_{\rm d}$ and round to the nearest integer, provided $T/\sqrt k\to\infty$. To verify the change of variables, $H'(T)=(1-2q)A$. For $T/k\to0$ the displayed windows are $o(T)$, and $q$ and $A$ change by relative $o(1)$. At a positive finite limiting ratio the windows are of order $\sqrt k$. When $T/k\to\infty$, $k(1-2q)^2\sim 2(k-d)\log 2\to\infty$, so the windows are $o(k)$ and $A\sim2(1-2q)$. In each case $V$ and the derivative change by relative $o(1)$ throughout bounded multiples of the window, and $\sigma\to\infty$. This proves (17) from Proposition \ref{gauss}.
+
+\subsection{Sizes of the two windows}
+Put $\lambda_*=T/k$, $r_0=(k-d)\log 2$, and write $w=\sqrt V/(1-2q)$ for each clock. The widths in (17) have the following equivalents. Use the first row for the discrete Gaussian result only if $T/\sqrt k\to\infty$.
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime & Continuous time & Discrete time\\
+\midrule
+$\lambda_*\to0$ & $\sqrt T$ & $\sqrt{2}\,T/\sqrt k$\\
+$\lambda_*\to a\in(0,\infty)$ & $\frac12\sqrt{k(e^{4a}-1)}$ & $\frac12\sqrt{k(e^{4a}-1-4a)}$\\
+$\lambda_*\to\infty$ & $k/(2\sqrt{2r_0})$ & $k/(2\sqrt{2r_0})$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The difference between the two variance expressions in (13) is $t e^{-4t/k}$, the variance of the jump count times the square of the derivative of the Poissonized mean parity weight. When $T/k\to0$, fixing the number of jumps removes the leading fluctuation. In Section 6 even the remaining variance can stay bounded.
+
+\newpage
+\section{The binary quotient and a sharp ternary bound}
+Here we prove more than is needed to finish Proposition \ref{gauss}. After a deterministic time one can identify the part of \emph{each} group responsible for any remaining delay.
+
+Let $B=G/\langle g^2:g\in G\rangle$ be the maximal elementary abelian two-quotient. The subgroup generated by all squares is normal and the quotient has exponent at most two, hence is abelian. Put $b_2=\log_2|B|$. Let $\Pi$ average on the fibers of $G\to B$. It is an orthogonal projection commuting with all right translations. For a law $\mu$ on $G$, put
+\[
+ R(\mu)=\|\mu-\mu\Pi\|_{2,\pi}^2
+       =\chi^2(\mu,\pi)-\chi^2(\mu_B,\pi_B).
+\]
+Here $\mu_B$ is its projection and $\pi_B$ is uniform on $B$. Write $R_{\rm c}(t), R_{\rm d}(m)$ for the residuals of the two walks. Both are nonincreasing by contraction, and
+$0\le v_G-v_B\le\frac12\sqrt R$ at corresponding times. The quotient walk uses the projected list.
+
+\begin{thm}[Sharp exponential rates off the binary quotient]\label{tern}
+Use independent generators. For $\alpha>0$ put
+\[
+ r(\alpha)=\frac{1+2e^{-3\alpha}}{3},\quad
+ L=\lceil\sqrt k\rceil,\quad
+ C_k(\alpha)=(1+2k)^{2L}\exp\left(4\alpha+\frac{2k}{3L}\right).
+\]
+For $p_m(s)=\Prob(\Pois(s)=m)$,
+\[
+ \max\big\{\E R_{\rm c}(\alpha k),\ p_m(\alpha k)^2\,\E R_{\rm d}(m)\big\}
+ \le (n-|B|)\, C_k(\alpha)\, r(\alpha)^k .
+ \tag{18}
+\]
+For fixed $\alpha$, $\log C_k(\alpha)=o(k)$. In continuous time the rate $r(\alpha)$ per generator after division by $n-|B|$ is attained exactly on elementary abelian three-groups, with $C_k$ removed. In discrete time, if $m/k\to\lambda\in(0,\infty)$, the optimal universal upper bound on the limit superior of $(\E R_{\rm d}(m)/(n-|B|))^{1/k}$, for $n>|B|$, is
+\[
+ \inf_{\alpha>0}
+ r(\alpha)\exp\{2(\alpha-\lambda+\lambda\log(\lambda/\alpha))\}.
+ \tag{19}
+\]
+Symmetric walks on elementary abelian three-groups attain this rate.
+\end{thm}
+
+\subsection{The scalar inequality}
+For $-1\le x\le1$ let $f(x)=e^{2\alpha(x-1)}$. Then
+\[
+ f(x)\le e^{-3\alpha}\big(1+2\alpha(x+1/2)\big)+c_\alpha(x+1/2)^2,
+ \quad c_\alpha=\tfrac49\big(1-(1+3\alpha)e^{-3\alpha}\big).
+ \tag{20}
+\]
+This quadratic interpolates $f$ at $-1/2$ with its derivative, and at $1$. The error has the sign of $(x+1/2)^2(x-1)$ by the interpolation remainder formula, since $f'''>0$. Thus for a centered random Hermitian contraction $X$ with $\E X^2\preceq(\tfrac12+\eta)I$, functional calculus gives
+$\E f(X)\preceq(r(\alpha)+4\eta/9)I$ for $\eta\ge0$. This is exact at $\eta=0$ for the scalar law with masses $1/3,2/3$ at $1,-1/2$.
+
+\newpage
+\subsection{Two estimates on irreducible representations}
+Use the decomposition of the regular representation into irreducible unitary representations. The range of $\Pi$ consists precisely of the real one-dimensional characters, including the trivial one. Fix any other irreducible summand, of dimension $D$. Let $U_i$ denote the images of the generators and $A_i=a_iU_i+(1-a_i)U_i^*$. Put
+\[
+ A=k^{-1}\sum_i A_i,\quad X_i=\Ree(e^{i\theta}A_i),\quad
+ M=\exp\{\alpha k(e^{i\theta}A-I)\},
+ \qquad \Ree Y=(Y+Y^*)/2.
+\]
+We show uniformly for every real $\theta$ that
+\[
+ \E\|M\|_{\HS}^2\le D\, C_k(\alpha)\, r(\alpha)^k .
+ \tag{21}
+\]
+For any matrix $Y$, $\|e^Y\|_{\HS}^2\le\tr e^{Y+Y^*}$. Write $Y=H+iK$ with Hermitian $H,K$, apply the Lie product formula and bound
+$\|(e^{H/j}e^{iK/j})^j\|_{\HS}$ by $\|e^{H/j}e^{iK/j}\|_{2j}^j$ using Schatten H\"older. Squaring gives $\tr e^{2H}$. Thus it suffices to bound the expected trace of $\exp(2\alpha\sum_i(X_i-I))$.
+
+\act{Large dimension, $D>L$.} The $X_i$ are independent centered Hermitian contractions. For a uniform image $U$, $\E U^2=\nu I/D$ with $\nu\in\{-1,0,1\}$. Indeed the average is central and its trace equals the trace of the flip on the invariant space of the tensor square, since $\tr(\operatorname{Flip}(U\otimes U))=\tr(U^2)$. This space has dimension zero or one by Schur's lemma applied to the dual representation. This is the Frobenius--Schur calculation \cite{etingof}. Consequently
+\[
+ \E(\Ree(e^{i\theta}U))^2
+   =\left(\tfrac12+\tfrac{\nu}{2D}\cos(2\theta)\right)I.
+\]
+The same upper bound $(1/2+1/(2D))I$ holds for $\E X_i^2$ by convexity of the square and invariance under inversion. Apply (20) and iterate Golden--Thompson as in Section 3. The trace expectation is at most
+$D(r(\alpha)+2/(9D))^k\le D r(\alpha)^k e^{2k/(3L)}$.
+
+\act{Small dimension, $D\le L$.} For each fixed unit vector $v$, the real variable $x_i=v^*X_i v$ has mean zero and variance at most $1/2$. For $D\ge2$ this follows from
+$\E|v^*U_i v|^2=1/D$ by averaging $U_i vv^*U_i^*$ and applying Schur's lemma. For $D=1$ the character is nonreal so $\E U_i^2=0$. Convexity covers the sign mixture in both cases.
+
+Take a Euclidean $1/k$-net on the unit sphere with size at most $(1+2k)^{2D}$ by disjoint ball packing. The largest eigenvalue of $k^{-1}\sum X_i$ is at most the maximum of its quadratic form over the net plus $2/k$. Bound the trace by $D$ times the largest exponential eigenvalue, bound the maximum by a sum of exponentials, then use independence and (20) at each net point. This gives
+$D e^{4\alpha}(1+2k)^{2D}r(\alpha)^k$. This proves (21).
+
+\act{A finite alternative.} The large dimension calculation also works for every $D\ge2$ if we use the exact coefficient $c_\alpha$ from (20). Since $1/(2D)\le1/4$, and nonreal one-dimensional characters have variance $1/2$, the right side of (21) can alternatively be taken to be $D(r(\alpha)+c_\alpha/4)^k$ in all dimensions.
+
+\newpage
+\subsection{Recovery of the two clocks and sharpness}
+Translation invariance gives $R_{\rm c}(s)=\|e^{s(P-I)}(I-\Pi)\|_{\HS}^2$ and $R_{\rm d}(m)=\|P^m(I-\Pi)\|_{\HS}^2$. The full dimensions of the summands in (21), counted with multiplicity, sum to $n-|B|$. At $\theta=0$ this proves the continuous bound. For $s=\alpha k$ integrate the absolutely convergent identity
+\[
+ e^{s(e^{i\theta}P-I)}(I-\Pi)
+   =\sum_{j\ge0}p_j(s)e^{ij\theta}P^j(I-\Pi)
+\]
+against $e^{-im\theta}\dd\theta/(2\pi)$ on the circle. Squared norm convexity and (21) prove (18). Stirling's formula for $p_m(s)$ gives (19) as an upper bound for each fixed $\alpha$, hence also for the infimum.
+
+For $G=\F_3^j$, $j\ge1$, the real part of each nontrivial character at a uniform element is $1$ with probability $1/3$ and $-1/2$ otherwise. Thus the continuous residual has exact expectation $(n-1)r(\alpha)^k$ for every sign bias. For the discrete symmetric walk the expected residual divided by $n-1$ is
+$\E|1-3J_0/(2k)|^{2m}$ with $J_0\sim\Bin(k,2/3)$. Let $\alpha$ be the unique positive solution of
+\[
+ \lambda=\alpha u,\qquad
+ u=\frac{1-e^{-3\alpha}}{1+2e^{-3\alpha}} .
+\]
+The derivative of the logarithm in (19) is $2(u-\lambda/\alpha)$, so this is the minimizer. Keep the single term nearest to $J_0=kx$, with $x=2e^{-3\alpha}/(1+2e^{-3\alpha})$. Its logarithm divided by $k$ tends to
+\[
+ -D_{\rm bin}(x\Vert 2/3)+2\lambda\log u
+ =\log r(\alpha)+2\alpha-2\lambda+2\lambda\log(\lambda/\alpha),
+\]
+where $D_{\rm bin}$ denotes the relative entropy of Bernoulli laws. This identity follows by inserting $x$ and $1-x$ in the two logarithms. The matching lower bound completes Theorem \ref{tern}. \hfill$\square$
+
+\subsection{When the quotient determines the whole curve}
+For $n\le2^k$, choose any fixed $\alpha_0>(\log4)/3$. Then $2r(\alpha_0)<1$. At $t=\alpha_0 k$ and $m=\lceil\alpha_0k\rceil$, (18) and $p_m(t)^{-2}=O(k)$ bound both mean residuals by $e^{-c k}$ for some $c>0$ and all large $k$. By contraction, the same bounds hold for the expected suprema of the residuals over all later times. Consequently both TV curves are exponentially close in mean to those on $B$ throughout that range.
+
+More generally, for any fixed $\delta\in(0,2)$ this conclusion holds for $n\le(3-\delta)^k$ with a suitably large fixed $\alpha_0$. The base $3$ is sharp for this mean squared residual. On $\F_3^k$ the expected residual stays at least $(3^k-1)3^{-k}$ at all times in both clocks, by the event $J_0=0$ for each character.
+
+Relative entropy also agrees with the quotient to exponential accuracy throughout the same range. For $\eta=\|\mu-\mu\Pi\|_{\TV}$,
+\[
+ 0\le D(\mu\Vert\pi)-D(\mu_B\Vert\pi_B)
+ \le h(\eta)+\eta\log n.
+\]
+Indeed the difference is the increase in Shannon entropy under fiber averaging. Couple the two laws with mismatch probability $\eta$ and condition on the mismatch indicator to bound the increase. Use $h(\eta)\le C\sqrt{\eta}$, $\eta\le\sqrt R/2$ and $\log n=O(k)$ to obtain the asserted uniform estimate in mean.
+
+\newpage
+\subsection{Conditioning the binary walk on exact length}
+We finish Proposition \ref{gauss} and record the precise dependence on $b_2$. On any elementary abelian two-group the endpoint is a deterministic function of the bit vector and the list. When $m\ge k$, its actual discrete bit law $\widetilde w$ satisfies
+\[
+ \widetilde w_\beta=w_\beta\,
+ \frac{\Prob(\Pois(m)=m\mid B_{\rm bits}=\beta)}{p_m(m)}
+ \le C w_\beta
+ \tag{22}
+\]
+for an absolute $C$. Here $B_{\rm bits}$ denotes the vector of Poisson count parities at time $m$, and the Poisson variable in the numerator is the sum of those counts.
+
+Indeed, split each label clock into $\lfloor m/k\rfloor$ equal blocks of mean in $[1,2]$. Condition first on the parity of every block. The independent block counts each put probability at least a fixed $c>0$ on both $0,2$ or both $1,3$ according to parity. Taking two independent copies shows that the squared modulus of each characteristic function at frequency $v$ is at most $1-4c^2\sin^2 v$. There are at least $m/2$ blocks. Fourier inversion thus bounds each point mass of the sum by $O(\int_{-\pi}^{\pi} e^{-c^2 m\sin^2 v}\dd v)=O(m^{-1/2})$. Averaging over block parities consistent with $\beta$ preserves the bound. Stirling's formula proves (22).
+
+On the binary quotient use (5) with coefficients $\widetilde w_\beta$ on the light set. For the threshold $\log |B|+u$, (22) gives $|B|\sum_{\rm light}\widetilde w_\beta^2\le Ce^{-u}$. Hence (8) holds there with $1/p_m$ replaced by $\sqrt C$. Use (9) with $N=|B|$ for the lower bound. If $m/k\to\infty$ and $\sigma\to\infty$, take $1\ll u\ll\sigma$. This proves (15) on the binary quotient with $\log N$ replaced by $\log|B|$. Equations (6) and (9) already give the corresponding result in continuous time. For bounded $m/k$ the proof in Section 4 applies. In particular for independent lists, at times $t$ or $m$ at least $\alpha_0 k$ as above with $V,\sigma\to\infty$, we have
+\[
+ \E\left|v_G-\Phi\left(\frac{b_2\log2-H}{\sigma}\right)\right|\to0 .
+\]
+This uses (18) and the uniformity of the projected generators. The count argument works even if $|B|$ stays bounded, when the normal expression tends to zero. Since $|B|\le N$ with equality for $E$, Proposition \ref{gauss} follows for independent lists.
+
+\subsection{From lists to distinct samples}\label{smalln}
+For the range of Proposition \ref{gauss}, observation times tend to infinity. On any subsequence with $k<n^{1/4}$, independent lists are already distinct with probability $1-o(1)$. If $k\ge n^{1/4}$ the distance on $G$ at step six tends to zero under distinct sampling by the fixed-step subset estimate in Section 3, since $n/\binom k6\to0$. This also controls continuous times tending to infinity by conditioning on the jump count and using contraction. For $E$, apply the same reasoning with $N$. If $k\ge N^{1/4}$ we also need (15) to tend to zero. This follows from the independent-list result just proved, since the identical step-six estimate holds for independent lists. Thus (14) also holds for distinct sampling.
+
+\act{Late times.} If $\lambda\to\infty$ and $ke^{-4\lambda}$ stays bounded, (7) and (10) tend to zero because $k-d\to\infty$. The same distinct-sampling reduction applies. These times have comparison value zero.
+
+\newpage
+\subsection{Which groups attain Wilson's time?}
+The previous estimates give an inverse statement in the range nearest to the generation threshold. We state it for independent lists. Write $t_{\rm mix}(\eta,G)$ for the first time at which the distance for the sampled list is at most $\eta\in(0,1)$, with value infinity if necessary. Use either clock.
+
+\begin{cor}[Mixing time and binary rank]\label{inverse}
+Let $n\le N=2^d$, $s=k-d\to\infty$ and $s=o(k)$. Put $s_B=k-b_2$ and $T=T(N,k)$. Then
+\[
+ \frac{t_{\rm mix}(\eta,G)}{T}
+  -\frac{\log(k/s_B)}{\log(k/s)}
+    \ \longrightarrow\ 0\quad\text{in probability}.
+ \tag{22a}
+\]
+For a fixed $x$, take the window $w$ in (17) for the corresponding clock. At integer times round to the nearest step. Then
+\[
+ v_G(T+xw)-
+ \Phi\left(-x-\frac{(d-b_2)\log 2}{\sqrt{2s\log2}}\right)
+   \longrightarrow 0\quad\text{in } L^1 .
+ \tag{22b}
+\]
+\end{cor}
+\begin{proof}
+For $s=o(k)$ the expansion in Section 4 gives $T\sim (k/4)\log(k/s)$. If $s_B=o(k)$, apply (17) at the quotient's own centre. Both widths are smaller order than that centre, which is asymptotic to $(k/4)\log(k/s_B)$ and grows faster than $k$. The quotient comparison therefore gives the same leading time for $G$. On subsequences where $s_B/k$ is bounded below, (7) and (10) on $B$ give mixing by $Ck$ for a sufficiently large fixed $C$, since $|B|=2^{k-s_B}$. Apply Section 5.4. This proves (22a) by subsequences.
+
+At $T+xw$, $\sigma\sim\sqrt{2s\log 2}$ and $(\log N-H)/\sigma\to-x$ by Section 4. Use the last display of Section 5.5. If the second term inside $\Phi$ diverges, both normal probabilities go to zero. Otherwise the replacement of $\sigma$ has vanishing cost.
+\end{proof}
+
+\act{Same order scale, different mixing times.} For $0<a<c<1$ take $s=\lfloor k^a\rfloor$, $s_B=\lfloor k^c\rfloor$ and let $G$ be the product of $\F_2^{k-s_B}$ with a cyclic group of odd order $2^{s_B-s}-1$. Then $|G|/N\to1$ and the limiting time ratio in (22a) is $(1-c)/(1-a)$. Replacing the cyclic group by any group of the same odd order preserves this conclusion.
+
+\act{Two levels of agreement.} Attaining the same leading time as the binary group is equivalent to $\log(s_B/s)=o(\log(k/s))$. Agreement throughout the Gaussian window is equivalent to $d-b_2=o(\sqrt s)$, as can already be tested at $x=0$. In the second assertion one can use uniform convergence on compact sets of $x$ by monotonicity and continuity of the Gaussian distribution.
+
+\newpage
+\subsection{Expansion and exact minimizing cuts}
+Consider the symmetric walk, with independent generators. The same trace argument gives a refinement of the random expansion problem studied in \cite{ar,cm,hot}. For $p=2,3$ set
+\[
+ I_p(u)=D_{\rm bin}\left(\frac{p-1}{p}(1-u)\,\middle\Vert\,\frac{p-1}{p}\right),
+ \quad 0\le u\le1,\qquad
+ U_p(y)=I_p^{-1}(\min\{y,\log p\}).
+\]
+Here $I_p$ increases continuously from zero to $\log p$. Let $\lambda_2$ be the largest eigenvalue on the orthogonal complement of constants. Let $M_B$ be the largest eigenvalue from a nontrivial binary character, set to zero for the empty family. Put
+$\Phi_*=\min_{0<|A|\le n/2}|A|^{-1}\sum_{x\in A}P(x,A^c)$, counting all transition weights.
+
+\begin{cor}[A sharp threshold outside the binary characters]\label{expander}
+Suppose $\log n/k\to\gamma$ and $\log|B|/k\to\beta$, with finite limits and $n,k\to\infty$. Then $M_B\to U_2(\beta)$ in probability. On the orthogonal complement of the binary characters the largest absolute eigenvalue (zero for a zero-dimensional complement) is at most $U_3(\gamma)+o_{\mathbb P}(1)$. The ternary bound is attained asymptotically by $\F_3^j$ with $\log n/k\to\gamma$.
+
+If $\gamma<\log3$, the graphs have conductance bounded below by a positive constant with high probability exactly when $\beta<\log2$. When $U_2(\beta)>U_3(\gamma)$, with probability tending to one
+\[
+ \lambda_2=M_B,\qquad \Phi_*=\frac{1-M_B}{2}
+ \tag{22c}
+\]
+and the kernel of a maximizing binary character attains the minimum.
+\end{cor}
+\begin{proof}
+For $0<u<1$, use the Hermitian trace bound in the proof of (21) with $\theta=0,\pi$. By Markov's inequality, the probability of an eigenvalue off the binary quotient with modulus at least $u$ is bounded, for fixed $\alpha>0$, by
+\[
+ 2n C_k(\alpha)\exp\{k(\log r(\alpha)+2\alpha(1-u))\}.
+\]
+Minimizing the exponent in parentheses gives $-I_3(u)$, by substituting $e^{-3\alpha}=(1-u)/(1+2u)$. This proves the asserted upper bound, using contraction for $\gamma\ge\log3$.
+
+For an elementary abelian $p$-group the eigenvalue at a nonzero character is $1-pJ/((p-1)k)$ with $J\sim\Bin(k,(p-1)/p)$ for $p=2,3$. Exceeding any fixed $0<u<1$ has probability $\exp(-kI_p(u)+o(k))$ by Stirling's formula. Take one character per line in the dual space. Distinct lines give pairwise independent counts, since independent linear forms map a uniform vector to a uniform pair. A union bound and the second moment of the number of exceedances give convergence of the largest eigenvalue to $U_p$ of the limiting log size per generator. At limit zero the lower bound follows from a single character when available. This proves sharpness and the claim on $B$.
+
+Finally $\Phi_*\ge (1-\lambda_2)/2$ by applying the spectral gap inequality to indicators. A nontrivial binary character with eigenvalue $u$ has a kernel of size $n/2$ with exit probability $(1-u)/2$. The conclusions follow.
+\end{proof}
+
+\newpage
+\section{The remaining scales and the full comparison}
+When $m=O(\sqrt k)$, the number of repeated labels is tight. At some times a single parity weight carries a nonvanishing mass and has about as many possible subsets as group elements. Neither a normal approximation nor a vanishing second moment describes this case.
+
+\subsection{Occupancy of products of subsets}
+We give a counting lemma. Consider $\ell$ distinct labels chosen from a pool of $k'=k-O(1)$ labels. For each $\ell$-subset $S$ form one word using every label of $S$ exactly once, in any prescribed order and with prescribed signs. We may also insert any bounded number of letters from the $k-k'$ other labels. The rules for each subset must be fixed independently of generator values. Write $M=\binom{k'}\ell$. For $g\in G$, let $C(g)$ be the number of these $M$ products equal to $g$.
+
+\begin{lem}\label{occupy}
+Suppose $k,n\to\infty$ and $1\le\ell=O(\sqrt k)$.
+\begin{enumerate}[label=(\roman*)]
+\item If $M/n\to\infty$, the probability measure $C/M$ converges in mean TV to uniform, for either sampling rule.
+\item If $M/n\to c\in(0,\infty)$, then for every bounded function $f$ on the nonnegative integers,
+\[
+  \frac1n\sum_{g\in G} f(C(g))\ \xrightarrow{L^1}\ \E f(X),
+  \qquad X\sim\Pois(c)
+  \tag{23}
+\]
+under independent sampling. This also holds under distinct sampling if $\ell\ge2$.
+\end{enumerate}
+For $\ell=1$ under distinct sampling, with no inserted factors and a common sign, (23) holds with $X$ Bernoulli of mean $c$.
+\end{lem}
+\begin{proof}
+Two distinct subsets have an index in their symmetric difference. It appears exactly once, so their probability of equal products is $1/n$ for independent sampling and at most $1/(n-2\ell-O(1))$ for distinct sampling. In the latter case $\ell=O(\sqrt n)$ since $k\le n$. As in Section 3 this proves (i).
+
+To prove (ii) take one uniform target or two uniformly chosen distinct targets, independent of all generators. We show that the corresponding counts converge jointly to independent Poisson variables of mean $c$. Expand an arbitrary fixed factorial moment or mixed factorial moment of total order $s$. Repetition of a subset across distinct targets gives zero. Thus we count ordered $s$-tuples of distinct subsets with one target assigned to each.
+
+Call a family removable if we can repeatedly delete a subset having a label in no other remaining subset, until the family is empty. A removable family of size $j$ has probability $n^{-j}$ of attaining any prescribed targets under independent sampling. Expose all nonselected variables, then solve the $j$ single-label equations in reverse deletion order. Under distinct sampling the corresponding upper bound is $(n-s\ell-O(1))^{-j}$. In this bound only variables in the displayed words need to be considered.
+
+\act{Families that cannot be removed.} In a nonremovable tuple, take a largest removable subfamily of size $j<s$. Every other subset is inside its union, since a new label would permit a first deletion. At least two of these $j$ subsets have intersection of size at least $\ell/(2s)$. Otherwise each would have more than half its labels private to it within the subfamily. One additional subset can swallow all the private labels of at most one member. All other members could be deleted, leaving at most two distinct subsets, which can always be removed. This contradicts maximality.
+
+There are at most
+\[
+ O_s(1)\,M^j\,2^\ell\,(\ell/k')^{\lceil\ell/(2s)\rceil}
+                \binom{j\ell}{\ell}^{s-j}
+       =o(M^j)
+ \tag{24}
+\]
+such tuples for each $j$. For the intersection bound fix one subset and choose the common labels in it. The probability that an independent second subset contains specified $r$ labels is at most $(\ell/k')^r$. The last factor in (24) is at most $(e s)^{s\ell}$, dominated by the preceding power because $k'/\ell\to\infty$. Multiplying (24) by the probability upper bound for the removable subfamily shows the entire nonremovable contribution is $o(1)$.
+
+\act{Typical tuples under distinct sampling.} For independent generators the removable tuples already give the required main term. For distinct sampling, almost every tuple has at least three private labels per subset if $\ell\to\infty$, by the same intersection bound. If $\ell\ge2$ is fixed, almost every tuple consists of disjoint subsets. For $\ell\ge3$ in either case, fix a tuple with at least three private labels per subset. In the independent model, conditional on attaining all targets, any two generator variables among the words still have the independent uniform law. Indeed the private labels used for solving can be chosen to avoid both. Therefore the conditional probability of a repeated generator among the $s\ell+O(1)$ labels is $O_s((\ell+1)^2/n)=o(1)$ since $n\asymp M$. Conditioning on distinctness gives success probability $(1+o(1))n^{-s}$.
+
+For $\ell=2$ take disjoint pairs. The argument for two variables still works unless they belong to the same pair. In that case average over the uniform target of that pair. The other equations have conditional probability $n^{-(s-1)}$ for any target values and any values of the inserted labels. The probability of the remaining equation after averaging its target is $1/n$, even after specifying both variables in that pair. This proves the same conditional collision estimate. The exceptional $\ell=1$ statement is just counting distinct values.
+
+Thus every required factorial moment tends to $c^s$. The Poisson distribution is moment determinate, so the one- and two-target assertions follow. They give convergence of the mean and vanishing variance in (23), since the two equal targets have probability $1/n$ under sampling with replacement. All estimates are uniform in the prescribed orders and signs.
+\end{proof}
+
+\subsection{Combining the possible counts}
+For $m=O(\sqrt k)$, the chance that some label occurs three times is at most $\binom m3/k^2=o(1)$, and the number of equal-label pairs has bounded expectation. Up to arbitrarily small discarded probability, it suffices to keep finitely many cases indexed by the number $j$ of doubled labels. In such a case there are $\ell=m-2j$ single labels. Condition on the doubled labels, their positions and signs. The single labels form a uniform subset of the remaining pool. Conditional on independent random priorities and signs attached to all prospective single labels, the endpoint has exactly the form of Lemma \ref{occupy}. For continuous time $t=O(1)$, retain finitely many Poisson counts and discard repetitions at cost $o(1)$ for those counts. The same description then holds with $\ell$ equal to the count and no doubled labels.
+
+Take subsequences so each retained case has a limiting probability, and $\binom{k}\ell/N$ tends to zero, infinity, or a positive finite number. One may use a diagonal subsequence over all fixed cases. The discarded tails are uniformly small by tightness. Replacing $k$ by $k-j$ in the binomial coefficient changes the ratio by a factor $1+o(1)$ at fixed $j$. Cases with $\ell=0$ always have ratio tending to zero. There is at most one positive finite case because consecutive binomial coefficients in this range differ by a diverging factor. Let $a$ be the sum of limiting probabilities with ratio tending to infinity. Let $p$ be the limiting probability of the positive finite case, taken to be zero if absent, and $c$ its limiting ratio when present.
+
+A comparison value in (14) is
+\[
+ \begin{cases}
+  1-a,&p=0,\\[2pt]
+  \E(1-a-pX/c)_+,&p>0,\quad X\sim\Pois(c).
+ \end{cases}
+ \tag{25}
+\]
+For distinct sampling and $\ell=1$ replace $X$ in the second line by a Bernoulli variable of mean $c$. In this case repetitions have vanishing probability and no inserted factors are needed. For this case use a common inversion coin for all possible single labels, which gives the required marginal walk when there is just one step. The common sign bias under distinct sampling is used here.
+
+To justify (25), write TV as the uniform average of $(1-f)_+$ for the endpoint density $f$. All cases of diverging ratio together give $a+o(1)$ in mean $L^1$ by Lemma \ref{occupy}(i). Cases of vanishing ratio can be dropped for an upper bound because densities are nonnegative. At $E$ they are supported on the images of their $\ell$-subsets under the fixed binary map, a set of uniform mass $o(1)$ for each retained case. Dropping them changes the answer by $o(1)$ at $E$ because the integrand is bounded by one. In the finite ratio case, convexity allows us to average the upper bound over the conditioned priorities, signs and doubled labels. Lemma \ref{occupy}(ii) applies with $c'=\lim \binom{k}\ell/n\ge c$ along a further subsequence. If $c'=\infty$, (i) gives the constant density one. For finite $c'$ the normalized count $\Pois(c')/c'$ is smaller in convex order than $\Pois(c)/c$, by independent thinning and conditional expectation. The same holds for the Bernoulli version. At $E$ the finite ratio law is exactly the image of a uniform $\ell$-subset of all $k$ labels, since doubled letters cancel and label symmetry holds. Thus (23) gives equality in the limit. The bounded functions with convergent weights in (25) may be substituted in (23) by truncating the counts at a large fixed value and using their bounded means.
+
+\act{A discrete example.} Take any fixed $m\ge2$ and $\binom{k}{m}/N\to c\in(0,\infty)$. Repetitions have vanishing probability, so $p=1$ and $a=0$. The limiting binary distance for either sampling rule is
+\[
+ \E(1-X/c)_+=\Prob(X=\lfloor c\rfloor),\qquad X\sim\Pois(c).
+\]
+Indeed $j\Prob(X=j)=c\Prob(X=j-1)$ telescopes the sum. At $c=1$ the distance is $e^{-1}$ in the limit. The preceding and following integer times have limiting distances one and zero respectively for $E$.
+
+\subsection{Uniformity over times}
+For each deterministic sequence of times we have now verified (14) along further subsequences in all regimes. Indeed unbounded times with $m/\sqrt k\to\infty$ in discrete time, or $t\to\infty$ in continuous time, are covered by (15) or the late-time estimate. All other cases admit the preceding tight-count subsequences. Consequently for $B(s)=\E v_E(s)$, and any sequence of deterministic times $s$, we have $\E(v_G(s)-B(s))_++\E|v_E(s)-B(s)|\to0$.
+
+All curves here are nonincreasing by contraction. For a fixed integer $l\ge2$, take the first times where $B$ crosses the levels $j/l$, $1\le j<l$, and include zero. In discrete time also keep the immediately preceding integer at each positive crossing. The terminal mean is $o(1)$, since on $E$ each nonconstant character sees all equal signs among the $k$ generators with probability at most $2^{1-k}$, also under distinct sampling. A union bound gives at most $2^{1+d-k}$. Thus the lowest crossing exists eventually. Between retained times, away from a single discrete jump, $B$ oscillates by at most $2/l$. The finitely many endpoint estimates, monotonicity and the last crossing bound the expected supremum of the positive excess by $2/l+o(1)$. Send $l\to\infty$. This proves (2).
+
+\newpage
+\section{Relative entropy and equality}
+This section uses continuous time and, until Theorem \ref{poisskl}, independent sampling. In the first result $N=2^d$ may exceed $n$ and $w_b$ is the product weight from Section 2.
+
+\begin{thm}[Entropy comparison]\label{entropy}
+Let $B_{\rm bits}$ have probabilities $w_b$. Put $I=-\log w_{B_{\rm bits}}$, $S=\E(\log N-I)_+$ and $\beta=\Prob(I\le\log N)$. Write $D_G$ for relative entropy of the walk with respect to the uniform law. Then
+\[
+ \E_Z(D_G-S)_+\ \le\ h(\beta)+\E e^{-|I-\log N|},\qquad
+ D_E\ \ge\ S+(1-\beta)\log(1-\beta)
+ \tag{26}
+\]
+with the lower bound for every binary list. In particular if $\beta\to0$ and $I-\log N\to+\infty$ in probability, the upper excess vanishes in $L^1$ and $D_E-S\to0$ in $L^1$.
+\end{thm}
+\begin{proof}
+Fix the pairs. Split the weights into the two classes $H=\{Nw_b\ge1\}$ and its complement $L$. Let $\mu_C=\sum_{b\in C}w_b\delta_{F_Z(b)}$ be the submeasure of class $C$ and $\alpha_C$ its mass. By convexity,
+\[
+ D(\mu_H+\mu_L\Vert\pi)\le
+ h(\beta)+\sum_{C=H,L}\sum_{b\in C} w_b\log(n\mu_C(F_Z(b))).
+\]
+For heavy $b$ the positive excess over $\log(Nw_b)$ is bounded by the mass of other colliding heavy atoms divided by $w_b$, by $\log(1+x)\le x$. For all $N\ge n$ we use
+\[
+ \big[\log(n\mu_H(F_Z(b)))-\log(Nw_b)\big]_+
+ \le \frac{n(\mu_H(F_Z(b))-w_b)}{Nw_b},
+\]
+so the weighted sum has expectation at most $\#H/N$. For the light part use $\log x\le x-1$ and complete the square,
+\[
+ \sum_{L} w_b\log(n\mu_L(F_Z(b)))
+ \le n\sum_g\mu_L(g)^2-\alpha_L
+ \le \|\mu_L-\alpha_L\pi\|_{2,\pi}^2 .
+\]
+Thus (5) bounds the expected positive part by $N\sum_L w_b^2$. Adding $\#H/N$ gives exactly the exponential term in (26). Convexity also permits averaging over the pairs before taking the positive excess.
+
+On the binary group combine atoms in each class. The function $x\log(Nx)$ is superadditive on nonnegative arguments. The heavy atoms therefore contribute at least $S$, and the light submeasure contributes at least $(1-\beta)\log(1-\beta)$ by Jensen.
+\end{proof}
+
+\subsection{The later entropy transition}
+At the centre $T=T(N,k)$ of (17) write $q_*=q(T/k)$,
+$w_*=\sqrt{kq_*(1-q_*)}/(1-2q_*)$ and
+$\sigma_*=\sqrt{kq_*(1-q_*)}\log((1-q_*)/q_*)$.
+Suppose $k-d\to\infty$, $\log k=o(\log N)$ and
+\[
+  (\log \sigma_*)^3=o(kq_*).
+ \tag{27}
+\]
+In particular this holds when $k$ is comparable with $d$, including $k-d\to\infty$ arbitrarily slowly. Write $\phi$ for the standard normal density. There is a unique $z_*>0$ with
+$\sigma_*\phi(z_*)/z_*^2=1$, and $z_*\sim\sqrt{2\log\sigma_*}$.
+
+\begin{cor}\label{kl}
+At $t=T+w_*(z_*+x/z_*)$ for fixed real $x$,
+\[
+ \E_Z(D_G(t)-e^{-x})_+\longrightarrow0,\qquad
+ D_E(t)\xrightarrow{L^1} e^{-x}.
+ \tag{28}
+\]
+\end{cor}
+\begin{proof}
+Here $\sigma_*\to\infty$ by the three regimes of (17). At the indicated time, with $H,\sigma$ from (13) in continuous time, put $z=(H-\log N)/\sigma$. We first check
+\[
+ \sigma/\sigma_*\to1,\qquad z=z_*+x/z_*+o(1/z_*).
+\]
+Indeed let $v=\sqrt{kq(1-q)}$, $b=1-2q$, and $w=v/b$. Differentiation gives
+\[
+  w\,|(\log v)'|= b/(2v),\qquad
+  w\,|(\log A)'|=1/\sigma,\qquad
+  w\,|(\log b)'|=2w/k .
+\]
+Each is $O(\epsilon_*)$ near $T$ with
+$\epsilon_*=1/\sqrt{kq_*}+1/\sigma_*+w_*/k$. We have $z_*^3\epsilon_*\to0$ by (27) and $w_*/k=O(1/\sqrt k)$ for $q_*\le1/4$, or $O(1/\sigma_*)$ for $q_*\ge1/4$. The derivative bounds hold throughout the indicated interval by stopping if a factor first changes by a factor two. Their integrated relative errors are $O(z_*\epsilon_*)$. Apply this to $\sigma=vA$ and $H'=bA=\sigma/w$ to get the stated expansion.
+
+Let $B_0\sim\Bin(k,q)$ and $Y=(kq-B_0)/v$. We have $S=\sigma\E(Y-z)_+$. For lattice points $0\le u\le2z$, Stirling's formula and the Taylor expansion of binary relative entropy about $q$ give
+\[
+  \Prob(Y=u)=v^{-1}\phi(u)(1+o(1))
+\]
+uniformly. The logarithmic error is $O((1+z^3)/v)=o(1)$ by (27). Beyond $2z$ the expectation is negligible relative to $\phi(z)/z^2$. Indeed $\log\E e^{2zY}=2z^2+O(z^3/v)$ by the binomial generating function, and integrating the exponential tail bound from $2z$ costs at most $(z+1/(2z))e^{-2z^2+o(1)}$, including the overshoot term. The lattice sum between $z$ and $2z$ is asymptotic to $\phi(z)/z^2$. Substitute $u=z+s/z$, use mesh $z/v=o(1)$ and the integrable bound $s e^{-s}$. Hence
+\[
+ S\sim \sigma\phi(z)/z^2\longrightarrow e^{-x}.
+\]
+As $z\to\infty$, Chebyshev gives $I-\log N\to+\infty$ in probability. Apply (26).
+\end{proof}
+
+\act{A finer rank test.} In the regime of Corollary \ref{inverse} put
+$\Delta_k=(d-b_2)(\log 2)z_*/\sigma_*$. At the times in (28) for independent lists,
+\[
+ \E_Z\left|D_G(t)-e^{-x-\Delta_k}\right|\longrightarrow0 .
+\]
+Indeed Section 5.4 transfers the question to $B$. For bounded $\Delta_k$, replace $\log N$ by $\log|B|$ in $S$ and in (26), shifting $z$ by $(\Delta_k+o(1))/z_*$. The preceding calculation applies without change. If $\Delta_k\to\infty$, bound the positive part expectation $S$ from above by shifting $z$ by $M/z_*$ for any fixed $M$, then send $M\to\infty$. The error terms in (26) still vanish since the threshold has decreased. Subsequences give the result. Thus matching the binary entropy profile requires $d-b_2=o(\sqrt{s/\log s})$ and this condition suffices.
+
+\subsection{Rigidity of the second moment}
+In (7), at any one positive finite time, equality is possible only for an elementary abelian two-group, allowing the trivial group. Equality in the squared norm under averaging over the pairs requires that for each fixed generator tuple the conditional endpoint law be constant almost surely in the pairs. Each tuple has positive probability.
+
+Fix a label $i$. Use arrangements of positive probability in which its points come first and all other labels have one possible point, in one fixed order with fixed signs of positive probability. The resulting right factor in the conditional law is invertible, since each factor $(1-q)I+qU$ is invertible for a permutation $U$ and $q<1/2$. For label $i$ compare a longer list of length one and one of length two, with the same permissible sign throughout. Writing $g=Z_i^{\pm1}$, the two initial laws are
+\[
+ (1-q)\delta_e+q\delta_g,\qquad (1-q)\delta_{g^2}+q\delta_g.
+\]
+Thus every element has square equal to the identity, which implies commutativity and the asserted classification.
+
+
+\newpage
+\subsection{The Poisson transition for very large generating lists}
+Here is a second way relative entropy can separate from TV. A low count can have vanishing probability and still cost a large number of nats. The right parameter is the expected shortfall of a Poisson variable. Define
+\[
+ L=\log k,\qquad \ell=\log L,\qquad \kappa=\frac{\log N}{L},
+ \qquad J(u,t)=t-u-u\log(t/u)\quad(0<u\le t).
+\]
+
+\begin{thm}[Continuous-time relative entropy]\label{poisskl}
+Let $n\le N=2^d$, $n\to\infty$, and $k-d\to\infty$. Use independent lists, or distinct samples for $k\le n$. Let $T=T(N,k)$ and let $\tau>T$ solve
+\[
+                  J(T,\tau)=\log\log(\min\{k,N\}) .
+ \tag{28a}
+\]
+For each fixed $0<\varepsilon<1$,
+$\E D_G((1+\varepsilon)\tau)\to0$ and $D_E((1-\varepsilon)\tau)\to\infty$ in probability. A profile holds with a more precise centre $t_0\sim\tau$ and width $w_0=o(t_0)$,
+\[
+ \E(D_G(t_0+xw_0)-e^{-x})_+\to0,\qquad
+ D_E(t_0+xw_0)\xrightarrow{L^1}e^{-x}
+ \quad(x\in\R\ \text{fixed}).
+ \tag{28b}
+\]
+For $T>\ell^4$ take $t_0=T+w_* z_*$ and $w_0=w_*/z_*$ as in (28). For $T\le\ell^4$ let $t_0$ solve
+\[
+  L\,\E(\kappa-X_{t_0})_+=1,\qquad X_t\sim\Pois(t),
+  \qquad w_0=(1-\kappa/t_0)^{-1}.
+ \tag{28c}
+\]
+The power four is only a way to split two overlapping estimates.
+\end{thm}
+\begin{proof}
+Begin with independent lists. Both roots exist uniquely for large $k$, by strict monotonicity on the specified side for $J$ and strict decrease of the expected shortfall from $\kappa$ to zero. If $k>N$, then $T=O(1)$ by (12), $\kappa<1$, $\tau\sim\log\log N$ and (28c) gives $t_0=\log\log N$ and $w_0\sim1$. At $t=t_0+xw_0$ all nonzero bit vectors have information at least $t+\log k-\log t+o(1)$, exceeding $\log N$ by a diverging amount. The zero vector has information $t+o(1)$ and mass $e^{-t+o(1)}$. Thus $S\to e^{-x}$ and (26) proves (28b).
+
+Now $k\le N$, so the right side of (28a) is $\ell$. If $T>\ell^4$, then $T\to\infty$ implies $\log k=o(\log N)$ as in Section 3, and $kq_*\gtrsim\min(T,k)$ and $\log\sigma_*\le\ell+\frac12\log(kq_*)$ eventually. Thus (27) holds. The proof of (28) gives $w_*z_*=o(T)$, and (28a) gives $\tau\sim T$ since $J(T,(1+c)T)$ is a positive constant times $T$ for each fixed $c>0$.
+
+Suppose $T\le\ell^4$. Here $\kappa\ge1$ and $T$ is bounded below away from zero by (12). Expanding $kh(q_*)$ gives $\kappa=T+O(T(1+|\log T|)/L)=T+o(1)$. Write $F(t)=L\,\E(\kappa-X_t)_+$. For $t\ge\kappa$ with $t=O(\ell^4)$ we have
+\[
+             \log F(t)=\ell-J(\kappa,t)+O(\log\ell).
+\]
+For the upper bound use $\kappa\Prob(X_t\le\kappa)$ and the Poisson Chernoff inequality. For the lower bound retain $j=\lfloor\kappa\rfloor-1$ with $J(0,t)=t$. Its shortfall is at least one, and Stirling's formula gives log mass $-J(j,t)+O(\log\ell)$. Changing $j$ to $\kappa$ costs $O(\log\ell)$ since $\partial_u J=\log(u/t)$ is integrable at zero. At $t=\kappa$ this gives $F>1$ and at $t=4(\kappa+\ell)$ it gives $F<1$. Thus
+$J(\kappa,t_0)=\ell+O(\log\ell)$ and $t_0>\kappa$.
+
+\newpage
+Put $s_0=1-\kappa/t_0$. Since $s^2/2\le s+(1-s)\log(1-s)\le s^2$ for $0\le s<1$, we have $t_0s_0^2\asymp\ell$. In particular $w_0=o(t_0)$ and $t_0-T\to\infty$. Replacing $\kappa$ by $T$ in $J(\kappa,t_0)$ costs $o(1)$ by the preceding estimate for $\kappa-T$. The convex function $t\mapsto J(T,t)$ vanishes at $T$ and is strictly increasing above it. Hence $J(T,t_0)/J(T,\tau)\to1$ gives $(t_0-T)/(\tau-T)\to1$, by comparing secant slopes from $T$. This proves $t_0\sim\tau$.
+
+Let $t=t_0+x/s_0$. Then $1-\kappa/t\sim s_0$ and $J(\kappa,t)=J(\kappa,t_0)+O(1)$ by differentiation. For both $t$ and $t_0$ the terms with $j<\kappa-\sqrt{\ell}/s_0$ contribute $o(1)$ to $F$. Indeed the Chernoff exponent increases by at least $\sqrt\ell/2$ at the lower threshold, since $\log(t/\kappa)\ge s_0/2$ eventually. An empty tail costs nothing. For the remaining $j\le\kappa$ the log ratio of masses is
+\[
+ -x/s_0+j\log(1+x/(s_0t_0))
+       =-x+O_x\left(\frac{1+\sqrt\ell}{t_0s_0^2}\right)=-x+o(1).
+\]
+Thus $F(t)\to e^{-x}$.
+
+Finally replace the Poisson calculation by the exact $S$ in (26). For $0\le j\le\kappa+1$ we have, uniformly for the indicated $t$,
+\[
+  I_t(j)=jL+O(\ell^4\log\ell),\qquad
+  \frac{\Prob(\Bin(k,q(t/k))=j)}{\Prob(X_t=j)}
+        =1+O(\ell^8/k).
+\]
+These follow by $q=t/k+O(t^2/k^2)$ and expansion of the falling factorial. The deficit vanishes for $j>\kappa+1$ by monotonicity, with $I_t(j)-\log N\ge L/2$ there. The probability of $j\le\kappa+1$ under either law is at most $\exp(-\ell+O(\log\ell))$ by the same tail bound. Thus the additive information error contributes $o(1)$, the mass replacement costs $o(1)$ and $I-\log N\to+\infty$ in probability. Apply (26) with $S=F(t)+o(1)$. This proves (28b) for independent lists.
+
+\act{Distinct samples.} When $k<n^{1/4}$, conditioning on distinctness transfers the upper bound. When $k\ge n^{1/4}$ put $a_j=(\log n-jL)_+$ and $D_j=D(\delta_e P^j\Vert\pi)$. Then
+\[
+ \E(D_j-a_j)_+=O(1)\quad(0\le j<6),\qquad \E D_6=o(1).
+\]
+Indeed repeated indices cost $O(\log n/k)=o(1)$ by convexity. For the normalized distinct-index law, the subset bound in Section 3 gives expected $\chi^2$ at most $n/\binom{k}{j}+O(1/n)$ for $1\le j\le6$. Use $D\le\log(1+\chi^2)$ by Jensen and $(\log(1+y)-a)_+\le\log(1+ye^{-a})$ for $a,y\ge0$. At zero the assertion is exact. Mixing the lengths by convexity and using contraction after step six, the upper excess in mean above $\sum_{j<6}p_j(t)a_j$ is $o(1)$ since $t\to\infty$. For $T\le\ell^4$ the sum is at most $F(t)$. For $T>\ell^4$ it vanishes since $\log n\le4L$ and $t\sim T$. The same argument applies to $E$ with $N$ in place of $n$, while its lower bound in (26) holds for every list. This proves (28b) for both models. Monotonicity and then $x\to\pm\infty$ give the fixed-fraction assertions.
+\end{proof}
+
+\newpage
+
+\subsection{Three regimes and the Lambert function}
+Consider the regime $k\le N$ with $\log k=o(\log N)$, so $T\to\infty$. If $T/\ell\to\infty$ then $\tau\sim T$. If $T/\ell\to0$, then $\tau\sim\ell$. For $T/\ell\to\gamma\in(0,\infty)$, division of (28a) by $\ell$ yields
+\[
+ \frac{\tau}{\ell}\to c,\qquad c-\gamma-\gamma\log(c/\gamma)=1,
+ \qquad c=-\gamma W_{-1}(-e^{-1-1/\gamma}).
+\]
+For $\gamma=1$, the ratio of the binary relative entropy time to the TV time tends to $3.146193\ldots$. In other regimes this ratio can diverge. For $k=\lfloor\exp(\log N/\sqrt{\log\log N})\rfloor$ the two times are asymptotic to $\log\log N$ and $\sqrt{\log\log N}$ respectively. Equation (28a) locates the transition to relative error $o(1)$. Formula (28c) accounts for the integer spacing of the rare counts inside its window.
+
+
+\act{Why the two distances differ.} When $T=O(\ell)$, moving from $j$ to $j+1$ odd labels at time $t_0$ changes information by about $\log k$. At a fixed fraction past the TV centre, the event of too few labels can be invisible in TV. Its contribution to relative entropy is the probability of each count times the information still missing there. Equation (28c) sums these contributions. This explains the appearance of $\log\log k$ in (28a).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\ell$ & $t_0/\ell$ & $w_0$ & $F(t_0-w_0)$ & $F(t_0+w_0)$\\
+\midrule
+$6$ & $2.605217$ & $1.622969$ & $3.176134$ & $0.302891$\\
+$20$ & $2.941210$ & $1.515143$ & $2.835656$ & $0.348694$\\
+$100$ & $3.093404$ & $1.477691$ & $2.740321$ & $0.364116$\\
+$1000$ & $3.139224$ & $1.467459$ & $2.720441$ & $0.367507$\\
+$10000$ & $3.145328$ & $1.466129$ & $2.718497$ & $0.367842$\\
+\midrule
+Limit & $3.146193$ & $1.465941$ & $2.718282$ & $0.367879$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\color{muted}The table evaluates the Poisson shortfall with $\kappa=\ell$ and $L=e^\ell$ directly. These are scalar numerical comparisons, with no simulation of a group. The limiting width is $c/(c-1)$ for $\gamma=1$.}
+
+\act{The case of a bounded TV time.} On $E$ with independent generators and $k>N$ the leading relative entropy time is always $\log\log N$ including when $k$ is arbitrarily large. This follows from the zero-jump contribution. For $k=N$ and a distinct sample on $E$ the discrete walk is already uniform after one step. The continuous walk is exactly a mixture of mass $e^{-t}$ at the origin and mass $1-e^{-t}$ from the uniform distribution. At $t=\log\log N+x$, its relative entropy tends to $e^{-x}$, in agreement with (28b).
+
+\newpage
+\section{Beyond the Poisson clock}
+\act{A finite schedule.} Fix any deterministic list of label opportunities. Independently accept each with a specified probability in $[0,1/2]$. Signs may have arbitrary prescribed independent laws. The same parity coupling, collision identity and (6) hold with the actual product law of parities. The list of opportunities need not be random or balanced.
+
+Here is a finite proof. For one label let the acceptance probabilities be $p_1,\ldots,p_M$, $D=\prod_i(1-2p_i)$, and assume some $p_i>0$. For a nonempty selected set $S$ with last index $j$ and parity $b$, assign the pair $(S,S\setminus\{j\})$ mass
+\[
+ \Prob(S)\,f_b(j),\qquad
+ f_b(j)=\frac{2\big(\prod_{i>j}(1-2p_i)-(-1)^bD\big)}
+                {(1-D^2)\prod_{i>j}(1-p_i)} .
+ \tag{29}
+\]
+These masses are nonnegative. At $M$, $f_b(M)=2/(1+(-1)^bD)$, and $f_0(0)=0$. The recurrence
+\[
+ f_b(j)=f_b(j+1)-\frac{p_{j+1}}{1-p_{j+1}}f_{1-b}(j+1)
+\]
+telescopes to give exactly the two parity-conditioned marginals when summing over possible appended indices. Labels with no chance to move can be omitted. This proves the assertion by the same first-discrepancy cancellation. In particular the finite second-moment bound is $(n-1)\prod_i[(1-q_i)^2+q_i^2]$ for the label parity probabilities $q_i$.
+
+\act{Permutations of a finite set.} Equations (4)--(7) extend to permutation actions. On $n$ states take independent random permutations, each with a uniform image of every fixed state. This includes images of uniform elements of any finite transitive group action. In continuous time reverse the order of the points in each coupled clock by reflection so that the optional jump is first. Compare two paths at the \emph{last} discrepancy. Their common suffix consists of bijections and can be canceled at the endpoint. Neither prefix uses the discrepant label, so averaging its permutation gives probability $1/n$ of agreement. Inverse permutations have the same uniform-image property. This proves the continuous-time bounds at every fixed starting state. For a finite schedule apply (29) in reverse chronological order for the same conclusion. No simultaneous worst-start claim is needed for this extension.
+
+\newpage
+\begingroup\setlength{\parskip}{0.32em plus 0.05em minus 0.05em}\small
+\section*{Proof dependencies and scope}
+\begin{tabular}{@{}p{0.29\linewidth}p{0.62\linewidth}@{}}
+\toprule
+\textbf{Statement}&\textbf{Inputs to the proof}\\
+\midrule
+Wilson bound (1) & Opposite-parity coupling, length conditioning, one Hermitian dilation, elementary occupancy.\\[1.2pt]
+Uniform comparison (2) & Count fluctuations, the binary quotient, sparse subset occupancy and monotonicity.\\[1.2pt]
+Ternary bound (18)--(19) & Hermite interpolation, two representation estimates, coefficient extraction and a binomial lower bound.\\[1.2pt]
+Rank and cuts (22a)--(22c) & Quotient comparison, trace bounds, character counts and the variational principle.\\[1.2pt]
+Entropy limits (28)--(28c) & Pair collisions, a binomial moderate deviation estimate and the expected shortfall of a Poisson count.\\[1.2pt]
+Finite schedules (29) & A nonnegative recurrence on sets of accepted opportunities and one cancellation.\\
+\bottomrule
+\end{tabular}
+
+\minisec{What the comparison means}
+The binary curve supplies the upper bound even at the scale of the transition. A group can mix earlier. At a fixed time in (2) there is no assertion of an exact finite stochastic order. The discrete and continuous Gaussian widths can differ. The Poisson comparison in (25) concerns the occupation of the group by random subset products and is distinct from the Poisson clock.
+
+The argument averages the generator list. It gives no location theorem for a fixed deterministic tuple such as the canonical generators of the free class-two group. Excess $k-d$ bounded independently of $d$ can leave a nonvanishing probability of nongeneration or periodicity. The comparison (2) assumes diverging excess.
+
+\minisec{AI-Assistance Disclosure}
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, verification scripting, and \LaTeX{} typesetting were conducted with AI assistance (OpenAI Astra 6.3). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying verification archive is provided solely as an independent sanity check on finite identities and instances. Independent human peer review and formal historical priority remain unestablished.
+
+\minisec{Companion verification}
+The archive contains the manuscript source and reproducible checks. These include exact rational tests of (29), a finite noncommuting cancellation test, direct continuous and discrete walk calculations, complex coefficient extraction, tests of the ternary rate, and exact enumeration of binary occupancy examples and minimum cuts. The asymptotic statements rest on the preceding proofs.
+
+{\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0.6pt}
+\bibitem{wilson} D. B. Wilson. \emph{Random random walks on $\mathbb Z_2^d$}. Probability Theory and Related Fields 108 (1997), 441--457. Theorem 1 and Conjecture 7, p.~455. \href{https://doi.org/10.1007/s004400050116}{DOI 10.1007/s004400050116}.
+\bibitem{hot} J. Hermon and S. Olesker-Taylor. \emph{Cutoff for almost all random walks on Abelian groups}. Journal of the European Mathematical Society 28 (2026), 1913--1977. Section 1.1 and Theorem C. \href{https://doi.org/10.4171/JEMS/1743}{DOI 10.4171/JEMS/1743}.
+\bibitem{zhu} H. Zhu. \emph{Cutoff for random Cayley graphs of finite groups}. Preprint, revised 2 November 2026 (p.~4 and ref.~[36], announcing \emph{The slowest random Cayley walks}, in preparation). \href{https://arxiv.org/abs/2610.41347}{arXiv:2610.41347v2}.
+\bibitem{tropp} J. A. Tropp. \href{https://users.cms.caltech.edu/~jtropp/books/Tro14-Introduction-Matrix-FnTML-rev.pdf}{\emph{An Introduction to Matrix Concentration Inequalities}}. Foundations and Trends in Machine Learning 8 (2015), 1--230. See the discussion of the Golden--Thompson method.
+\bibitem{etingof} P. Etingof et al. \href{https://math.mit.edu/~etingof/representationtheorybook.pdf}{\emph{Introduction to Representation Theory}}. American Mathematical Society, 2011. See the section on the Frobenius--Schur indicator.
+\bibitem{ar} N. Alon and Y. Roichman. \emph{Random Cayley graphs and expanders}. Random Structures \& Algorithms 5 (1994), 271--284. \href{https://doi.org/10.1002/rsa.3240050203}{DOI 10.1002/rsa.3240050203}.
+\bibitem{cm} D. Christofides and K. Markstr\"om. \emph{Expansion properties of random Cayley graphs and vertex transitive graphs via matrix martingales}. Random Structures \& Algorithms 32 (2008), 88--100. \href{https://doi.org/10.1002/rsa.20177}{DOI 10.1002/rsa.20177}.
+\end{thebibliography}}\endgroup
+\end{document}
+

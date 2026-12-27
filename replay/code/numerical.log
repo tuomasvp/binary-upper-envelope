@@ -1,0 +1,11 @@
+Python 3.12.16 NumPy 2.3.5 SciPy 1.17.0
+Clock integration, maximum relative marginal error 1.1102230246251565e-15
+Direct generator cases 36 tuples at tested parameters 4941
+Projected complex norm and Hermitian trace checks 504
+Length inversion, maximum reconstruction error 9.720007522357227e-17
+Ternary saddle and exact-binomial comparisons 24
+Parity-count recursion checks 12
+Binary entropy quantities evaluated at 15 parameter choices
+Poisson shortfall profiles and Lambert root checks 15
+Full binomial deficit against Poisson deficit 12
+Numerical checks passed.
